@@ -35,6 +35,7 @@ The product is built around Solana mint addresses, Solana DEX pools, SPL token a
 - Live app/demo: [add URL]
 - Public GitHub repository: https://github.com/qmg1314/exit-door-liquidity-lab
 - Demo video (≤3 minutes): [add URL]
+- Build-in-public X post 1: https://x.com/odocsq/status/2130213100431540596
 - Screenshots: `docs/screenshots/01-home-cohort.png`, `docs/screenshots/02-token-report.png`, `docs/screenshots/03-mobile.png` (local snapshot renders from real CoinGecko Analyst payloads fetched 2026-12-08 08:03:58 UTC; each image is labelled as a snapshot, not a live deployed UI capture)
 
 ## Built during the hackathon
