@@ -1,41 +1,62 @@
 # Zero-cost deployment plan (not deployed yet)
 
-## Primary route: Vercel Hobby
+## Primary route: Netlify Free
 
-Vercel Hobby is the primary zero-cost route. The static UI in `public/` is
-served as the output directory, and `api/[...path].js` is a Node serverless
-function handling `/api/health`, `/api/cohort`, and `/api/report?mint=...`.
-Both the serverless function and the local Node server share
-`src/api-handler.mjs` and `src/data-client.mjs`, so behaviour does not drift.
+Netlify Free is the current primary zero-cost route. The static UI in
+`public/` is the publish directory, and `netlify/functions/api.mjs` is a
+Netlify Function handling `/api/health`, `/api/cohort`, and
+`/api/report?mint=...`. The function, the Vercel entry point, and the
+local Node server all share `src/api-handler.mjs` and
+`src/data-client.mjs`, so behaviour does not drift.
 
-`vercel.json` records the configuration: no build command, `public/` as the
-static output directory, a 30-second function duration cap, and the same
-cache/security headers the local server sends.
+`netlify.toml` records the configuration: no build command, `public/` as
+the publish directory, `netlify/functions` as the functions directory,
+`/api/*` redirected (status 200, forced) to `/.netlify/functions/api/:splat`,
+Node 20, and the same cache/security headers the local server sends.
 
 ### Ryan-only steps
 
-1. Sign in to Vercel with GitHub and choose **Add New → Project**.
-2. Import `qmg1314/exit-door-liquidity-lab`. Keep the root directory as the
-   repository root and the framework preset as **Other**; `vercel.json`
-   supplies the rest. Do not add a payment method or choose a paid plan.
-3. Before deploying, add one environment variable in Vercel only:
-   - `COINGECKO_API_KEY` = paste the Analyst key directly into Vercel;
-     never commit it, put it in `vercel.json`, or send it in chat.
-   Apply it to Production (and Preview if desired). If it is omitted, the
-   app still deploys in the clearly labelled public GeckoTerminal fallback
-   mode without megafilter/top-holders enhancements.
-4. Deploy, then open `/api/health` on the Vercel URL. Confirm `mode` is
+1. Sign in to Netlify with GitHub and choose **Add new site → Import an
+   existing project**.
+2. Import `qmg1314/exit-door-liquidity-lab`. Keep the base directory as
+   the repository root; `netlify.toml` supplies the publish directory,
+   functions directory, and redirects, so no build command is needed.
+   Stay on the Free plan; do not add a payment method or choose a paid
+   plan/add-on. Stop if Netlify requires a card.
+3. Before deploying (or in **Site configuration → Environment variables**
+   afterwards, followed by a redeploy), add one environment variable in
+   Netlify only:
+   - `COINGECKO_API_KEY` = paste the Analyst key directly into Netlify;
+     never commit it, put it in `netlify.toml`, or send it in chat.
+   Scope it to Functions (and Builds if the UI requires a scope choice).
+   If it is omitted, the app still deploys in the clearly labelled public
+   GeckoTerminal fallback mode without megafilter/top-holders
+   enhancements.
+4. Deploy, then open `/api/health` on the Netlify URL. Confirm `mode` is
    `coingecko-pro` and `analystKeyConfigured` is `true` without exposing
    the key.
 5. Open the home page, confirm the badge says **CoinGecko Analyst mode**,
    run the BONK example, and capture fresh live screenshots if replacing
    the labelled snapshots.
-6. Add the Vercel URL to the Superteam submission and X Post 5 only after
+6. Add the Netlify URL to the Superteam submission and X Post 5 only after
    the health and BONK checks pass.
 
-Notes: serverless instances are ephemeral, so the 60-second in-memory cache
+Notes: function instances are ephemeral, so the 60-second in-memory cache
 only helps while an instance stays warm. That is acceptable for the demo;
 the API responses themselves are sent with `cache-control: no-store`.
+
+## Why not Vercel
+
+Vercel Hobby was tried on 2026-12-08 after Render. GitHub authorization
+completed, but Vercel required SMS phone verification and the
+verification code did not arrive after two attempts, so sign-in could not
+be completed. No Vercel project was created, no card was added, and no
+fee was incurred.
+
+`vercel.json` and `api/[...path].js` are kept as a fallback: `public/` as
+static output, the JSON API as a Node serverless function with a
+30-second duration cap, and `COINGECKO_API_KEY` set only in Vercel's
+server-side environment variables if that route is ever retried.
 
 ## Why not Render
 
