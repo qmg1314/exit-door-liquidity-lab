@@ -24,7 +24,7 @@ Exit Stress estimates $100, $1,000, and $10,000 exits using a disclosed constant
 
 ## How CoinGecko API is used
 
-The server-side API calls CoinGecko Pro onchain endpoints for Solana token data/top pools, token info, trending pools, new pools, megafilter cohort enrichment, and top holders when the Analyst key is configured. The API key stays server-side (local `.env` or the hosting provider's environment variables). The live Netlify demo does not yet have `COINGECKO_API_KEY` configured, so it currently runs in clearly labelled public GeckoTerminal fallback mode with Analyst-only enhancements disabled rather than fabricating data; Analyst mode will go live only after Ryan adds the key in Netlify and redeploys.
+The server-side API calls CoinGecko Pro onchain endpoints for Solana token data/top pools, token info, trending pools, new pools, megafilter cohort enrichment, and top holders. The API key stays server-side (local `.env` or the hosting provider's environment variables). Ryan saved `COINGECKO_API_KEY` in Netlify himself, and after a no-cache redeploy of GitHub `main` (`da203a4`) on 2026-12-08 the live demo was verified in CoinGecko Analyst mode: `/api/health` reported `mode: coingecko-pro` and `analystKeyConfigured: true`, the homepage loaded a 60-unique-Solana-pool cohort, and a BONK report was generated in `coingecko-pro` mode.
 
 ## How Solana is used
 
@@ -32,7 +32,7 @@ The product is built around Solana mint addresses, Solana DEX pools, SPL token a
 
 ## Links
 
-- Live app/demo: https://exit-door-liquidity-lab.netlify.app/ (Netlify Free, deployed from GitHub `main`, public visibility; homepage verified loading a 40-pool public GeckoTerminal fallback cohort. `/api/health` currently reports `mode: geckoterminal-public` and `analystKeyConfigured: false` because Ryan has not yet added `COINGECKO_API_KEY` to Netlify — Analyst mode is not live yet.)
+- Live app/demo: https://exit-door-liquidity-lab.netlify.app/ (Netlify Free, public visibility; no-cache redeploy of GitHub `main` at `da203a4` verified 2026-12-08 in CoinGecko Analyst mode — `/api/health` reports `mode: coingecko-pro` and `analystKeyConfigured: true`, homepage loaded a 60-unique-Solana-pool cohort, and a BONK report was generated in `coingecko-pro` mode.)
 - Public GitHub repository: https://github.com/qmg1314/exit-door-liquidity-lab
 - Demo video (≤3 minutes): [add URL]
 - Build-in-public X post 1: https://x.com/odocsq/status/2130213100431540596
