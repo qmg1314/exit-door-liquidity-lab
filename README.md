@@ -41,9 +41,26 @@ npm run smoke
 
 If `COINGECKO_API_KEY` is empty, the UI explicitly shows **public GeckoTerminal fallback** mode. That mode uses keyless GeckoTerminal endpoints for trending/new pools, token data, and token info. It does **not** claim Analyst access: megafilter cohorts and top-holders enhancement are unavailable until the key is configured. No fixture or invented market data is served as live data; synthetic fixtures exist only in unit tests.
 
+## Deployment
+
+The primary zero-cost deployment target is **Vercel Hobby**: `public/` is
+served as static output and `api/[...path].js` runs the JSON API as a Node
+serverless function, configured by `vercel.json`. Set `COINGECKO_API_KEY`
+only in Vercel's server-side environment variables. See
+[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the step-by-step plan.
+
+Render was tried first, but its free Web Service required adding a credit
+card for a temporary authorization hold, so it was not used. The
+long-running `server.mjs` and `render.yaml` remain as a fallback, and
+`npm start` still runs the same app locally.
+
 ## How CoinGecko API is used
 
-All provider calls are made by the local Node server. The Analyst key is read only from `.env` as `COINGECKO_API_KEY`, sent only in the server-side `x-cg-pro-api-key` header, and never sent to browser code or logged.
+All provider calls are made server-side—by the local Node server or the
+Vercel serverless function. The Analyst key is read only from the server
+environment as `COINGECKO_API_KEY` (local `.env` or the hosting provider's
+environment variables), sent only in the server-side `x-cg-pro-api-key`
+header, and never sent to browser code or logged.
 
 With an Analyst key, the server uses the CoinGecko Pro onchain base URL and these endpoints:
 
@@ -114,10 +131,14 @@ The seven Analyst endpoints used for the snapshot—Solana trending/new pools, b
 ## Project structure
 
 ```text
-public/              Browser UI
+public/              Browser UI (Vercel static output directory)
+api/[...path].js     Vercel serverless entry point for /api/*
 src/model.mjs        Normalization, cohorts, durability, Exit Stress
 src/data-client.mjs  CoinGecko/GeckoTerminal client, cache, errors
-server.mjs           Static server and JSON API proxy
+src/api-handler.mjs  Shared JSON API handler (server + serverless)
+server.mjs           Local/Render static server and JSON API proxy
+vercel.json          Vercel Hobby routing, headers, function settings
+render.yaml          Render fallback service settings
 test/                Unit tests with clearly labelled synthetic fixtures
 scripts/smoke.mjs    Local route smoke test
 docs/                Demo script, X drafts, submission draft, screenshots

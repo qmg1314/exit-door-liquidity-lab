@@ -2,7 +2,8 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createDataClient, UpstreamError } from './src/data-client.mjs';
+import { createApiHandler } from './src/api-handler.mjs';
+import { createDataClient } from './src/data-client.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const publicDir = join(root, 'public');
@@ -22,33 +23,13 @@ const mime = {
 };
 
 export function createAppServer(dataClient = client) {
+  const apiHandler = createApiHandler(dataClient);
   return createServer(async (request, response) => {
     const url = new URL(request.url || '/', 'http://localhost');
-    try {
-      if (url.pathname === '/api/health') {
-        return sendJson(response, 200, {
-          ok: true,
-          mode: dataClient.mode,
-          analystKeyConfigured: dataClient.hasAnalystKey,
-          attribution: 'Data powered by CoinGecko API / GeckoTerminal',
-        });
-      }
-      if (url.pathname === '/api/cohort') {
-        return sendJson(response, 200, await dataClient.getCohort());
-      }
-      if (url.pathname === '/api/report') {
-        return sendJson(response, 200, await dataClient.getReport(url.searchParams.get('mint') || ''));
-      }
-      if (url.pathname.startsWith('/api/')) {
-        return sendJson(response, 404, { error: { code: 'not_found', message: 'Unknown API route.' } });
-      }
-      return serveStatic(url.pathname, response);
-    } catch (error) {
-      const status = error instanceof UpstreamError ? error.status : 500;
-      const code = error instanceof UpstreamError ? error.code : 'internal_error';
-      const message = error instanceof UpstreamError ? error.message : 'Unexpected server error.';
-      return sendJson(response, status, { error: { code, message, endpoint: error.endpoint ?? null } });
+    if (url.pathname.startsWith('/api/')) {
+      return apiHandler(request, response);
     }
+    return serveStatic(url.pathname, response);
   });
 }
 
@@ -73,15 +54,6 @@ async function serveStatic(pathname, response) {
     response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
     return response.end('Not found');
   }
-}
-
-function sendJson(response, status, payload) {
-  response.writeHead(status, {
-    'content-type': 'application/json; charset=utf-8',
-    'cache-control': 'no-store',
-    'x-content-type-options': 'nosniff',
-  });
-  response.end(JSON.stringify(payload));
 }
 
 async function loadDotEnv(path) {
