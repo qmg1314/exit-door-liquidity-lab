@@ -24,15 +24,15 @@ Exit Stress estimates $100, $1,000, and $10,000 exits using a disclosed constant
 
 ## How CoinGecko API is used
 
-The Node server calls CoinGecko Pro onchain endpoints for Solana token data/top pools, token info, trending pools, new pools, megafilter cohort enrichment, and top holders. The API key stays server-side in `.env`. Without a key, the app clearly labels public GeckoTerminal fallback mode and disables Analyst-only enhancements rather than fabricating data.
+The server-side API calls CoinGecko Pro onchain endpoints for Solana token data/top pools, token info, trending pools, new pools, megafilter cohort enrichment, and top holders when the Analyst key is configured. The API key stays server-side (local `.env` or the hosting provider's environment variables). The live Netlify demo does not yet have `COINGECKO_API_KEY` configured, so it currently runs in clearly labelled public GeckoTerminal fallback mode with Analyst-only enhancements disabled rather than fabricating data; Analyst mode will go live only after Ryan adds the key in Netlify and redeploys.
 
 ## How Solana is used
 
 The product is built around Solana mint addresses, Solana DEX pools, SPL token authority/holder fields, and Solana pool-age cohorts from CoinGecko/GeckoTerminal onchain data.
 
-## Links to add before submission
+## Links
 
-- Live app/demo: [add URL]
+- Live app/demo: https://exit-door-liquidity-lab.netlify.app/ (Netlify Free, deployed from GitHub `main`, public visibility; homepage verified loading a 40-pool public GeckoTerminal fallback cohort. `/api/health` currently reports `mode: geckoterminal-public` and `analystKeyConfigured: false` because Ryan has not yet added `COINGECKO_API_KEY` to Netlify — Analyst mode is not live yet.)
 - Public GitHub repository: https://github.com/qmg1314/exit-door-liquidity-lab
 - Demo video (≤3 minutes): [add URL]
 - Build-in-public X post 1: https://x.com/odocsq/status/2130213100431540596

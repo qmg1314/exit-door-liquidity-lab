@@ -2,6 +2,12 @@
 
 These are drafts for Ryan to review and publish personally. Do not post results that have not been verified in the configured data mode.
 
+Status note (not part of any post): the live demo at
+https://exit-door-liquidity-lab.netlify.app/ is currently in public
+GeckoTerminal fallback mode (`analystKeyConfigured: false`) pending Ryan
+adding `COINGECKO_API_KEY` in Netlify. Do not claim Analyst mode is live
+until `/api/health` reports `mode: coingecko-pro`.
+
 ## Post 1 — Problem
 
 Building Exit Door for the @coingecko_api × @superteam Long Tail hackathon.
@@ -48,7 +54,7 @@ Data powered by CoinGecko API.
 Exit Door is ready for demo: a Solana Liquidity Half-Life Lab for the Analytics, Data & Media track.
 
 Repo: https://github.com/qmg1314/exit-door-liquidity-lab
-Demo: [add live/demo URL]
+Demo: https://exit-door-liquidity-lab.netlify.app/
 Video: [add video URL]
 
 Built for @coingecko_api × @superteam Long Tail.
