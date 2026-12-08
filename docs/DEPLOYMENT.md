@@ -1,15 +1,16 @@
-# Zero-cost deployment (live on Netlify Free, Analyst key pending)
+# Zero-cost deployment (live on Netlify Free, Analyst mode verified)
 
 ## Primary route: Netlify Free — deployed
 
 Live demo: <https://exit-door-liquidity-lab.netlify.app/>
 
-Verified state: Netlify Free site deployed from GitHub `main` with public
-visibility. The homepage loads a 40-pool public GeckoTerminal fallback
-cohort, and `/api/health` reports `mode: geckoterminal-public` with
-`analystKeyConfigured: false` because Ryan has not yet added
-`COINGECKO_API_KEY` to Netlify's server-side environment variables.
-Analyst mode is **not** live yet.
+Verified state (2026-12-08): Netlify Free site with public visibility.
+Ryan saved `COINGECKO_API_KEY` in Netlify's server-side environment
+variables himself, and a no-cache redeploy of GitHub `main` (`da203a4`)
+succeeded. `/api/health` reports `mode: coingecko-pro` with
+`analystKeyConfigured: true`; the homepage shows CoinGecko Analyst mode
+and loaded a 60-unique-Solana-pool cohort; a BONK report was generated
+in `coingecko-pro` mode. Analyst mode is live.
 
 The static UI in
 `public/` is the publish directory, and `netlify/functions/api.mjs` is a
@@ -29,28 +30,21 @@ Node 20, and the same cache/security headers the local server sends.
   `qmg1314/exit-door-liquidity-lab` on the Free plan (no card, no paid
   plan/add-on), using `netlify.toml` with the repository root as base.
 - Deployed from GitHub `main` with public visibility at
-  <https://exit-door-liquidity-lab.netlify.app/>; homepage verified
-  loading a 40-pool public GeckoTerminal fallback cohort.
+  <https://exit-door-liquidity-lab.netlify.app/>.
+- Ryan saved `COINGECKO_API_KEY` in Netlify's server-side environment
+  variables himself (never committed, never in `netlify.toml`).
+- No-cache redeploy of `main` (`da203a4`) succeeded on 2026-12-08.
+- Verified: `/api/health` reports `mode: coingecko-pro` and
+  `analystKeyConfigured: true`; homepage shows **CoinGecko Analyst
+  mode** with a 60-unique-Solana-pool cohort; BONK report generated in
+  `coingecko-pro` mode.
 
-### Remaining Ryan-only steps
+### Remaining steps
 
-1. In **Site configuration → Environment variables**, add one environment
-   variable in Netlify only:
-   - `COINGECKO_API_KEY` = paste the Analyst key directly into Netlify;
-     never commit it, put it in `netlify.toml`, or send it in chat.
-   Scope it to Functions (and Builds if the UI requires a scope choice),
-   then redeploy. Until this is done the live demo stays in the clearly
-   labelled public GeckoTerminal fallback mode without
-   megafilter/top-holders enhancements.
-2. After redeploying, open `/api/health` on the Netlify URL. Confirm
-   `mode` is `coingecko-pro` and `analystKeyConfigured` is `true`
-   without exposing the key.
-3. Open the home page, confirm the badge says **CoinGecko Analyst mode**,
-   run the BONK example, and capture fresh live screenshots if replacing
-   the labelled snapshots.
-4. The Netlify URL is already recorded in the Superteam submission draft
-   and X Post 5 with the pending-key status; update that status only
-   after the health and BONK checks pass.
+- Optionally capture fresh live UI screenshots to replace the labelled
+  Analyst snapshot images.
+- Keep the key only in Netlify's server-side environment variables;
+  never commit it or put it in `netlify.toml`.
 
 Notes: function instances are ephemeral, so the 60-second in-memory cache
 only helps while an instance stays warm. That is acceptable for the demo;
