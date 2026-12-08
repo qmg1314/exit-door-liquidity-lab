@@ -1,7 +1,8 @@
 import { UpstreamError } from './data-client.mjs';
 
-// Shared JSON API used by both the long-running local/Render Node server
-// (server.mjs) and the Vercel serverless function (api/[...path].js).
+// Shared JSON API used by the long-running local/Render Node server
+// (server.mjs), the Vercel serverless function (api/[...path].js), and the
+// Netlify Function (netlify/functions/api.mjs).
 // The data client is injected so the CoinGecko key stays server-side in
 // whichever environment constructs it.
 export function createApiHandler(dataClient) {
