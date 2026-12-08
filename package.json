@@ -1,0 +1,1 @@
+{"description":"Solana long-tail liquidity durability and modelled exit-stress reports powered by CoinGecko onchain data.","engines":{"node":">=20"},"name":"exit-door-liquidity-lab","private":true,"scripts":{"smoke":"node scripts/smoke.mjs","start":"node server.mjs","test":"node --test"},"type":"module","version":"0.1.0"}
