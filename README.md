@@ -8,11 +8,13 @@ Public repository: <https://github.com/qmg1314/exit-door-liquidity-lab>
 
 Live demo: <https://exit-door-liquidity-lab.netlify.app/>
 
-The live demo is currently running in clearly labelled **public
-GeckoTerminal fallback** mode (`/api/health` reports
-`mode: geckoterminal-public`, `analystKeyConfigured: false`) because the
-CoinGecko Analyst key has not yet been added to Netlify's server-side
-environment variables. Analyst mode is not live yet.
+The live demo is running in verified **CoinGecko Analyst mode**.
+On 2026-12-08, after Ryan saved `COINGECKO_API_KEY` in Netlify's
+server-side environment variables and the site was redeployed without
+cache from GitHub `main` (`da203a4`), `/api/health` reported
+`mode: coingecko-pro` and `analystKeyConfigured: true`. The homepage
+loaded a 60-unique-Solana-pool cohort in Analyst mode, and a BONK report
+was generated in `coingecko-pro` mode.
 
 ## What it does
 
@@ -56,11 +58,12 @@ The app is deployed on **Netlify Free** at
 branch with public visibility: `public/` is served as the static publish
 directory and `netlify/functions/api.mjs` runs the JSON API as a Netlify
 Function, configured by `netlify.toml` (`/api/*` redirects to the
-function). The homepage has been verified loading a 40-pool public
-GeckoTerminal fallback cohort. `COINGECKO_API_KEY` still needs to be set
-in Netlify's server-side environment variables (followed by a redeploy)
-before Analyst mode goes live; until then `/api/health` reports
-`mode: geckoterminal-public` and `analystKeyConfigured: false`. See
+function). Ryan saved `COINGECKO_API_KEY` in Netlify's server-side
+environment variables, and a no-cache redeploy of GitHub `main`
+(`da203a4`) was verified on 2026-12-08: `/api/health` reports
+`mode: coingecko-pro` and `analystKeyConfigured: true`, the homepage
+shows CoinGecko Analyst mode with a 60-unique-Solana-pool cohort, and a
+BONK report was generated in `coingecko-pro` mode. See
 [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for details.
 
 Render was tried first, but its free Web Service required adding a credit
@@ -138,7 +141,7 @@ Exit Door was built from scratch during the 1–15 December 2026 Long Tail build
 
 ## Screenshots
 
-The current submission images are local snapshot renders built from real CoinGecko Analyst endpoint payloads fetched on 2026-12-08 at 08:03:58 UTC. Each image carries a visible snapshot label because the standalone app could not receive the secure connector credential; the live Netlify demo is currently in public GeckoTerminal fallback mode pending the Analyst key, so these remain labelled snapshots rather than live Analyst UI captures.
+The current submission images are local snapshot renders built from real CoinGecko Analyst endpoint payloads fetched on 2026-12-08 at 08:03:58 UTC. Each image carries a visible snapshot label because the standalone app could not receive the secure connector credential. The live Netlify demo has since been verified in CoinGecko Analyst mode, but these images remain labelled snapshots rather than live Analyst UI captures until replaced.
 
 1. `docs/screenshots/01-home-cohort.png` — first screen and age cohorts (1440×1500)
 2. `docs/screenshots/02-token-report.png` — BONK token durability report and provenance (1440×2200)
