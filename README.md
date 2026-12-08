@@ -43,21 +43,26 @@ If `COINGECKO_API_KEY` is empty, the UI explicitly shows **public GeckoTerminal 
 
 ## Deployment
 
-The primary zero-cost deployment target is **Vercel Hobby**: `public/` is
-served as static output and `api/[...path].js` runs the JSON API as a Node
-serverless function, configured by `vercel.json`. Set `COINGECKO_API_KEY`
-only in Vercel's server-side environment variables. See
+The primary zero-cost deployment target is **Netlify Free**: `public/` is
+served as the static publish directory and `netlify/functions/api.mjs`
+runs the JSON API as a Netlify Function, configured by `netlify.toml`
+(`/api/*` redirects to the function). Set `COINGECKO_API_KEY` only in
+Netlify's server-side environment variables. See
 [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the step-by-step plan.
 
 Render was tried first, but its free Web Service required adding a credit
-card for a temporary authorization hold, so it was not used. The
-long-running `server.mjs` and `render.yaml` remain as a fallback, and
-`npm start` still runs the same app locally.
+card for a temporary authorization hold, so it was not used. Vercel Hobby
+was tried next, but its SMS verification code did not arrive after two
+attempts, so no Vercel project was created. The Vercel configuration
+(`vercel.json`, `api/[...path].js`), the long-running `server.mjs`, and
+`render.yaml` remain as fallbacks, and `npm start` still runs the same app
+locally.
 
 ## How CoinGecko API is used
 
-All provider calls are made server-side—by the local Node server or the
-Vercel serverless function. The Analyst key is read only from the server
+All provider calls are made server-side—by the local Node server, the
+Netlify Function, or the Vercel serverless function. The Analyst key is
+read only from the server
 environment as `COINGECKO_API_KEY` (local `.env` or the hosting provider's
 environment variables), sent only in the server-side `x-cg-pro-api-key`
 header, and never sent to browser code or logged.
@@ -131,8 +136,10 @@ The seven Analyst endpoints used for the snapshot—Solana trending/new pools, b
 ## Project structure
 
 ```text
-public/              Browser UI (Vercel static output directory)
-api/[...path].js     Vercel serverless entry point for /api/*
+public/              Browser UI (Netlify/Vercel static output directory)
+netlify/functions/   Netlify Function entry point for /api/*
+netlify.toml         Netlify Free publish dir, /api/* redirect, headers
+api/[...path].js     Vercel serverless entry point for /api/* (fallback)
 src/model.mjs        Normalization, cohorts, durability, Exit Stress
 src/data-client.mjs  CoinGecko/GeckoTerminal client, cache, errors
 src/api-handler.mjs  Shared JSON API handler (server + serverless)

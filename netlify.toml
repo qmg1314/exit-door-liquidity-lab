@@ -1,0 +1,51 @@
+# Netlify Free deployment: static UI from public/, JSON API via a function.
+# No build command is needed; there are no runtime dependencies to bundle
+# beyond the function source in this repository.
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Route every /api/* request to the Netlify Function. The function
+# normalizes the rewritten path back to /api/* before handing it to the
+# shared handler in src/api-handler.mjs.
+[[redirects]]
+  from = "/api"
+  to = "/.netlify/functions/api"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# Same cache/security headers as the local server and vercel.json.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    x-content-type-options = "nosniff"
+    referrer-policy = "no-referrer"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    cache-control = "no-cache"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    cache-control = "no-cache"
+
+[[headers]]
+  for = "/styles.css"
+  [headers.values]
+    cache-control = "public, max-age=300"
+
+[[headers]]
+  for = "/app.js"
+  [headers.values]
+    cache-control = "public, max-age=300"
