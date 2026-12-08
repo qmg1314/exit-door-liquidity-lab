@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Exit Door measures Solana long-tail token liquidity durability and modelled exit stress with CoinGecko onchain data.">
+  <title>Exit Door — Solana Liquidity Half-Life Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to report builder</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Exit Door home">
+      <span class="brand-mark" aria-hidden="true">↗</span>
+      <span><strong>Exit Door</strong><small>Solana Liquidity Half-Life Lab</small></span>
+    </a>
+    <div class="topbar-actions">
+      <span id="mode-badge" class="badge">Checking data mode…</span>
+      <a class="attribution" href="https://www.coingecko.com/en/api" rel="noreferrer">Data powered by CoinGecko API</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Analytics, Data &amp; Media · Solana long tail</p>
+        <h1 id="page-title">Can you actually<br><em>get out?</em></h1>
+        <p class="lede">Most token pages ask whether price might rise. Exit Door asks the prior question: how durable is the liquidity, where does this pool sit among same-age Solana pools, and what might a modelled exit cost?</p>
+        <div class="principles" aria-label="Product principles">
+          <span>Live source-labelled data</span><span>Transparent model</span><span>No price prediction</span>
+        </div>
+      </div>
+
+      <form id="report-form" class="builder" aria-describedby="form-help">
+        <label for="mint">Solana token mint</label>
+        <div class="input-row">
+          <input id="mint" name="mint" autocomplete="off" spellcheck="false" placeholder="Paste a Solana mint address" required>
+          <button type="submit" id="submit-button">Build exit report</button>
+        </div>
+        <p id="form-help">The server queries CoinGecko Solana onchain endpoints. Your API key, when configured, never reaches this browser.</p>
+        <div class="examples" aria-label="Example mints">
+          <span>Try a real mint:</span>
+          <button type="button" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+          <button type="button" data-mint="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</button>
+          <button type="button" data-mint="EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm">WIF</button>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="section" aria-labelledby="cohort-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Live age cohorts</p>
+          <h2 id="cohort-title">Liquidity half-life, without pretending it is history</h2>
+        </div>
+        <p id="cohort-meta" class="muted">Loading the current Solana pool cross-section…</p>
+      </div>
+      <div id="cohort-chart" class="cohort-chart" aria-label="Median reserve by pool age cohort"></div>
+      <div class="table-wrap">
+        <table>
+          <caption>Median pool metrics by age bucket in the current sampled cross-section</caption>
+          <thead><tr><th>Pool age</th><th>Pools</th><th>Median reserve</th><th>Median 24h volume</th><th>Volume / reserve</th><th>Median 24h price change</th><th>Reserve ≥ $10k</th></tr></thead>
+          <tbody id="cohort-table"><tr><td colspan="7">Loading…</td></tr></tbody>
+        </table>
+      </div>
+      <p id="cohort-limitations" class="note"></p>
+    </section>
+
+    <section id="report" class="section report" aria-labelledby="report-title" hidden>
+      <div class="section-head report-head">
+        <div>
+          <p class="eyebrow">Shareable liquidity report</p>
+          <h2 id="report-title">Token report</h2>
+          <p id="report-subtitle" class="muted"></p>
+        </div>
+        <div class="report-actions">
+          <button type="button" id="copy-share" class="secondary">Copy share text</button>
+          <button type="button" id="download-report" class="secondary">Download JSON</button>
+          <button type="button" id="print-report" class="secondary">Print / PDF</button>
+        </div>
+      </div>
+
+      <div id="report-warnings" class="warnings" role="status"></div>
+
+      <div class="score-grid">
+        <article class="score-card">
+          <p class="card-label">Exit Door durability score</p>
+          <div class="score-line"><strong id="durability-score">—</strong><span>/ 100</span></div>
+          <p id="durability-label" class="score-label">—</p>
+          <p class="note">Our computed label—not a CoinGecko field and not investment advice.</p>
+        </article>
+        <article class="metric-card"><p class="card-label">Total token reserve</p><strong id="metric-reserve">—</strong><small id="metric-reserve-source"></small></article>
+        <article class="metric-card"><p class="card-label">24h volume</p><strong id="metric-volume">—</strong><small id="metric-volume-source"></small></article>
+        <article class="metric-card"><p class="card-label">GT Score</p><strong id="metric-gt">—</strong><small id="metric-gt-source"></small></article>
+      </div>
+
+      <div class="two-col">
+        <article class="panel">
+          <h3>Why the door looks this wide</h3>
+          <div id="components"></div>
+        </article>
+        <article class="panel">
+          <h3>Same-age cohort comparison</h3>
+          <dl id="cohort-comparison" class="definition-list"></dl>
+          <h3 class="subhead">Authority &amp; holders</h3>
+          <dl id="risk-list" class="definition-list"></dl>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div><h3>Exit Stress scenarios</h3><p>Constant-product approximation using one-sided depth ≈ total reserve ÷ 2.</p></div>
+          <span class="badge warning">Model estimate · not a quote</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Modelled proceeds and price impact for three spot-value exits</caption>
+            <thead><tr><th>Spot value sold</th><th>Modelled proceeds</th><th>Proceeds ratio</th><th>Modelled impact</th></tr></thead>
+            <tbody id="stress-table"></tbody>
+          </table>
+        </div>
+        <p class="note">Formula: proceeds = D × S ÷ (D + S), where S is spot value and D is modelled one-sided depth. Fees, routing, concentrated liquidity, MEV, taxes, and pool composition can change a real exit materially.</p>
+      </article>
+
+      <article class="panel">
+        <h3>Top pools returned for this mint</h3>
+        <div class="table-wrap">
+          <table>
+            <caption>Top Solana pools by reserve</caption>
+            <thead><tr><th>Pool</th><th>DEX</th><th>Age</th><th>Reserve</th><th>24h volume</th><th>Volume / reserve</th><th>24h change</th></tr></thead>
+            <tbody id="pool-table"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel provenance">
+        <h3>Provenance</h3>
+        <p>Every key figure above is derived only from the endpoints below or from the labelled Exit Door model. Fetch times are server receipt times.</p>
+        <ul id="source-list"></ul>
+      </article>
+    </section>
+
+    <section class="section method" aria-labelledby="method-title">
+      <p class="eyebrow">Method in one minute</p>
+      <h2 id="method-title">A cross-section, a stress test, and no invented certainty</h2>
+      <div class="method-grid">
+        <article><span>01</span><h3>Sample the long tail</h3><p>Trending and new Solana pools form the public baseline. With an Analyst key, megafilter adds volume- and age-sorted pools.</p></article>
+        <article><span>02</span><h3>Bucket by pool age</h3><p>Median reserve, turnover, and price change show how today’s surviving pools differ by age—not how one cohort historically decayed.</p></article>
+        <article><span>03</span><h3>Stress the exit</h3><p>Reserve depth, turnover balance, pool age, holder concentration, authorities, and GT Score feed a published 0–100 durability model.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Exit Door</strong> is an analytics prototype built for the Superteam × CoinGecko Long Tail hackathon.</p>
+    <p>Data powered by <a href="https://www.coingecko.com/en/api" rel="noreferrer">CoinGecko API</a> / GeckoTerminal. Exit Door scores and stress scenarios are our calculations, not CoinGecko fields, quotes, or investment advice.</p>
+  </footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
