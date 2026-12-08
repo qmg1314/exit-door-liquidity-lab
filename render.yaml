@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: exit-door-liquidity-lab
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: COINGECKO_API_KEY
+        sync: false

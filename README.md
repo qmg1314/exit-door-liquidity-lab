@@ -4,6 +4,8 @@ Exit Door is a Solana analytics tool for the Superteam × CoinGecko **Long Tail:
 
 > Data powered by CoinGecko API / GeckoTerminal. Exit Door durability scores, labels, cohort calculations, and Exit Stress scenarios are our calculations—not CoinGecko fields, DEX quotes, or investment advice.
 
+Public repository: <https://github.com/qmg1314/exit-door-liquidity-lab>
+
 ## What it does
 
 - Accepts any Solana mint address and builds a shareable liquidity report.
@@ -101,13 +103,13 @@ Exit Door was built from scratch during the 1–15 December 2026 Long Tail build
 
 ## Screenshots
 
-Screenshot capture is pending a browser environment that can render the local app. Planned submission captures:
+The current submission images are local snapshot renders built from real CoinGecko Analyst endpoint payloads fetched on 2026-12-08 at 08:03:58 UTC. Each image carries a visible snapshot label because the standalone app could not receive the secure connector credential and no live deployment had been created yet.
 
-1. `docs/screenshots/01-home-cohort.png` — first screen and live age cohorts
-2. `docs/screenshots/02-token-report.png` — token durability report
-3. `docs/screenshots/03-mobile.png` — responsive mobile view
+1. `docs/screenshots/01-home-cohort.png` — first screen and age cohorts (1440×1500)
+2. `docs/screenshots/02-token-report.png` — BONK token durability report and provenance (1440×2200)
+3. `docs/screenshots/03-mobile.png` — responsive mobile snapshot (390×900)
 
-Do not replace these with mock market data. Capture them from a live local or deployed instance, preferably after configuring the Analyst key so the mode badge and provenance reflect the submitted configuration.
+The seven Analyst endpoints used for the snapshot—Solana trending/new pools, both megafilter sorts, BONK token, token info, and top holders—returned HTTP 200. Replace these with live UI captures after deployment if time permits; do not relabel the snapshots as live captures.
 
 ## Project structure
 
