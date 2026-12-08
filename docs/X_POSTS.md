@@ -2,11 +2,23 @@
 
 These are drafts for Ryan to review and publish personally. Do not post results that have not been verified in the configured data mode.
 
-Status note (not part of any post): the live demo at
-https://exit-door-liquidity-lab.netlify.app/ is currently in public
-GeckoTerminal fallback mode (`analystKeyConfigured: false`) pending Ryan
-adding `COINGECKO_API_KEY` in Netlify. Do not claim Analyst mode is live
-until `/api/health` reports `mode: coingecko-pro`.
+Status note (not part of any post): verified 2026-12-08 — the live demo
+at https://exit-door-liquidity-lab.netlify.app/ is in CoinGecko Analyst
+mode (`/api/health`: `mode: coingecko-pro`,
+`analystKeyConfigured: true`), with a 60-unique-Solana-pool cohort and a
+BONK report generated in `coingecko-pro` mode.
+Build-in-public X post 1 (published):
+https://x.com/odocsq/status/2130213100431540596
+
+## Next post — ready to publish
+
+Exit Door is live in CoinGecko Analyst mode.
+
+It compares Solana long-tail pools by age cohort and models exit stress — now verified with a 60-pool cohort and a live BONK report.
+
+Demo: https://exit-door-liquidity-lab.netlify.app/
+
+@coingecko_api @superteam
 
 ## Post 1 — Problem
 
