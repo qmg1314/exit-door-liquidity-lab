@@ -47,7 +47,7 @@ Data powered by CoinGecko API.
 
 Exit Door is ready for demo: a Solana Liquidity Half-Life Lab for the Analytics, Data & Media track.
 
-Repo: [add public GitHub URL]
+Repo: https://github.com/qmg1314/exit-door-liquidity-lab
 Demo: [add live/demo URL]
 Video: [add video URL]
 
